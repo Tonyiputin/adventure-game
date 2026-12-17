@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101729">
+  <meta name="description" content="《童兩顆的奇幻大冒險》— 一場從客廳開始、在現實後陽台結束的手機解謎遊戲。">
+  <title>童兩顆的奇幻大冒險</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至遊戲內容</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="site-header">
+      <div class="brand" aria-label="童兩顆的奇幻大冒險">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-name">童兩顆<span class="brand-suffix">的奇幻大冒險</span></span>
+      </div>
+      <div class="header-actions">
+        <button id="sound-toggle" class="icon-button" type="button" aria-label="關閉音效" title="切換音效">♫</button>
+        <button id="menu-button" class="icon-button" type="button" aria-label="開啟選單" title="選單">☰</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="title-screen" class="title-screen" aria-labelledby="game-title">
+        <div class="cover-copy">
+          <div class="eyebrow"><span class="signal-dot"></span> 一場發生在你家的密室冒險</div>
+          <h1 id="game-title">童兩顆的<br><span>奇幻大冒險</span></h1>
+          <p class="cover-lede">終極夢幻逸品，就藏在自己家裡。<br>解開房子的秘密，從螢幕走進現實。</p>
+          <div class="cover-pills"><span>居家解謎</span><span>三階段提示</span><span>現實終章</span></div>
+          <div class="cover-buttons">
+            <button id="start-button" class="primary-button" type="button">開始冒險</button>
+          </div>
+          <p class="cover-note">建議開啟聲音。進度會儲存在這台裝置的瀏覽器裡。</p>
+        </div>
+        <div class="cover-visual" aria-hidden="true">
+          <div class="cover-orbit orbit-a"></div><div class="cover-orbit orbit-b"></div>
+          <div class="cover-house">
+            <div class="house-roof"></div>
+            <div class="house-body">
+              <span class="house-window glow"></span><span class="house-window"></span>
+              <span class="house-door"></span>
+            </div>
+          </div>
+          <div class="cover-phone"><div class="phone-screen"><span>？</span></div></div>
+          <div class="cover-badge badge-left">4224</div>
+          <div class="cover-badge badge-right">REALITY<br>UNLOCKED</div>
+          <div class="cover-spark spark-a">✦</div><div class="cover-spark spark-b">✳</div>
+        </div>
+        <button id="host-from-title" class="host-link" type="button">主持人準備清單（含劇透）</button>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden aria-label="遊戲主畫面">
+        <div class="game-topline">
+          <div><span id="chapter-label" class="eyebrow">序章</span><h1 id="room-heading">客廳與玄關</h1></div>
+          <div class="progress-box"><span>同步進度</span><strong id="progress-value">0%</strong></div>
+        </div>
+        <div class="game-layout">
+          <div class="scene-column">
+            <section class="scene-card" aria-labelledby="scene-title">
+              <div class="scene-meta"><span id="scene-title">探索現場</span><span id="scene-caption">點選物件進行調查</span></div>
+              <div id="scene-art" class="scene-art scene-living" aria-hidden="true"></div>
+              <div id="object-grid" class="object-grid"></div>
+            </section>
+          </div>
+          <div class="story-column">
+            <section class="story-card" aria-labelledby="story-title">
+              <div class="card-head"><div><span class="eyebrow">STORY LOG</span><h2 id="story-title">眼前發生的事</h2></div><span class="story-indicator" aria-hidden="true"></span></div>
+              <div id="story-content" class="story-content" aria-live="polite"></div>
+            </section>
+            <section class="status-card" aria-label="目前目標">
+              <div class="status-icon" aria-hidden="true">◎</div>
+              <div><span class="eyebrow">目前目標</span><p id="objective-text"></p></div>
+            </section>
+            <div class="desktop-tools" aria-label="遊戲工具">
+              <button data-panel="map" type="button"><span>▦</span> 地圖</button>
+              <button data-panel="inventory" type="button"><span>◇</span> 道具</button>
+              <button data-panel="hints" type="button"><span>✦</span> 提示</button>
+              <button data-panel="history" type="button"><span>≡</span> 紀錄</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ending-screen" class="ending-screen" hidden aria-labelledby="ending-title">
+        <div class="ending-glow" aria-hidden="true"></div>
+        <div id="ending-icon" class="ending-icon" aria-hidden="true">★</div>
+        <div id="ending-kicker" class="eyebrow">結局達成</div>
+        <h1 id="ending-title"></h1>
+        <div id="ending-copy" class="ending-copy"></div>
+        <button id="ending-restart" class="primary-button" type="button">返回標題畫面</button>
+      </section>
+    </main>
+
+    <nav id="mobile-tools" class="mobile-tools" aria-label="遊戲工具" hidden>
+      <button data-panel="map" type="button"><span>▦</span><small>地圖</small></button>
+      <button data-panel="inventory" type="button"><span>◇</span><small>道具</small></button>
+      <button data-panel="hints" type="button"><span>✦</span><small>提示</small></button>
+      <button data-panel="history" type="button"><span>≡</span><small>紀錄</small></button>
+    </nav>
+  </div>
+
+  <div id="modal-layer" class="modal-layer" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><h2 id="modal-title"></h2><button id="modal-close" type="button" aria-label="關閉視窗">×</button></div>
+      <div id="modal-content" class="modal-content"></div>
+    </section>
+  </div>
+
+  <script src="./game.js" defer></script>
+</body>
+</html>
